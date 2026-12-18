@@ -10,6 +10,8 @@ P = lambda s: [hx(x) for x in s.split()]
 
 # Paletas exatas de baus.py: 0=contorno escuro, 1=sombra, 2=base, 3=luz, 4=brilho
 TIERS = [
+    ('madeira',   P('3d2810 6b4823 9c7344 c29d62 e0c088')),
+    ('ouro',      P('593408 a86f18 e8b224 ffe048 fff7a8')),
     ('ferro',     P('3d3d3d 8a8a8a b9b9b9 d6d6d6 ffffff')),
     ('esmeralda', P('0a3d17 12702a 1aae35 41f384 a8ffcb')),
     ('diamante',  P('054245 0a8589 15c2c6 43e4e2 c8fff5')),
@@ -17,8 +19,9 @@ TIERS = [
 ]
 WOOD = P('281a0a 4b3319 6b4823 8c6239')
 GOLD = P('7a4b10 d39632 ffe048 fff6a0')
-# Para 5x5: detalhe dourado/ciano no contorno interno e centro
-TRIM5 = {'ferro': GOLD, 'esmeralda': GOLD, 'diamante': GOLD, 'netherite': GOLD}
+CYAN = P('054245 0a8589 15c2c6 43e4e2')
+# Para 5x5: detalhe dourado no contorno interno e centro (no ouro, usa ciano pra destacar)
+TRIM5 = {'madeira': GOLD, 'ouro': CYAN, 'ferro': GOLD, 'esmeralda': GOLD, 'diamante': GOLD, 'netherite': GOLD}
 
 # Mapas 16x16 ASCII (orientacao vanilla handheld: cabo baixo-esq, cabeca alto-dir)
 # .=transp, 0..4=metal, w/W/h/H=madeira, t/T=trim (no 3x3 usa metal 1/3, no 5x5 usa ouro!)
@@ -116,7 +119,7 @@ def txt(p, o):
 
 txt(PAC / 'pack.mcmeta', {'pack': {'description': 'Martelos e Escavadoras - Potatos', 'pack_format': 97, 'supported_formats': [34, 200], 'min_format': 34, 'max_format': 200}})
 
-prev = Image.new('RGBA', (4 * 96, 4 * 96), (22, 58, 55, 255))
+prev = Image.new('RGBA', (4 * 96, len(TIERS) * 96), (22, 58, 55, 255))
 for r, (tid, pal) in enumerate(TIERS):
     variants = [
         (f'martelo_{tid}',   HAMMER_3, False),
